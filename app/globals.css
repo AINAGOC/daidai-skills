@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+:root {
+  --orange: #f97316;
+  --orange-dark: #ea580c;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0f0f0f;
+  color: #e5e5e5;
+}
