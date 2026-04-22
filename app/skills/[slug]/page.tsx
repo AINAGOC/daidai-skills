@@ -1,17 +1,17 @@
-import { SKILLS, CATEGORIES, getSkillBySlug } from "@/lib/skills";
+import { SKILLS, getSkillBySlug } from "@/lib/skills";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { readFileSync } from "fs";
-import path from "path";
 
 export async function generateStaticParams() {
   return SKILLS.map((s) => ({ slug: s.slug }));
 }
 
-function getSkillMd(slug: string): string {
+async function getSkillMd(slug: string): Promise<string> {
   try {
-    const p = path.join(process.cwd(), "..", "claude-code-skills", "skills", slug, "SKILL.md");
-    return readFileSync(p, "utf-8");
+    const url = `https://raw.githubusercontent.com/Daidai-inc/claude-code-skills/main/skills/${slug}/SKILL.md`;
+    const res = await fetch(url, { next: { revalidate: 86400 } });
+    if (!res.ok) return "";
+    return await res.text();
   } catch {
     return "";
   }
@@ -22,7 +22,7 @@ export default async function SkillPage({ params }: { params: Promise<{ slug: st
   const skill = getSkillBySlug(slug);
   if (!skill) notFound();
 
-  const md = getSkillMd(slug);
+  const md = await getSkillMd(slug);
   const related = SKILLS.filter((s) => s.category === skill.category && s.slug !== slug).slice(0, 3);
 
   return (
