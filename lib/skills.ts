@@ -14,6 +14,7 @@ export type Skill = {
   githubPath: string;
 };
 
+// 公開スキル: 汎用・標準化可能なもののみ（AXIS/JTB/AINAGOC固有は非公開）
 export const SKILLS: Skill[] = [
   {
     slug: "diagram",
@@ -55,32 +56,6 @@ export const SKILLS: Skill[] = [
     githubPath: "skills/verify-loop",
   },
   {
-    slug: "investigate",
-    name: "investigate",
-    category: "Dev & Quality",
-    description: "Systematic debugging and root cause analysis. Reads logs, traces errors, identifies root cause.",
-    longDescription: "体系的なデバッグと根本原因調査。ログ読み込み・エラートレース・仮説検証を順に実施。同じ問題を2回踏んだら研究優先モードに切り替えてresearcherに委譲。",
-    trigger: '"バグ調査" / "investigate this bug"',
-    icon: "🔍",
-    iconBg: "rgba(59,130,246,0.15)",
-    free: true,
-    tags: ["debugging", "logs", "root-cause", "analysis"],
-    githubPath: "skills/investigate",
-  },
-  {
-    slug: "careful",
-    name: "careful",
-    category: "Dev & Quality",
-    description: "Safe mode for production operations. Always confirms before destructive actions.",
-    longDescription: "本番操作の安全モード。rm -rf・git reset --hard・force pushなどの破壊的操作の前に必ず確認を求める。本番DBへの書き込み・外部サービスへのコミットも対象。",
-    trigger: '"本番操作" / "be careful here"',
-    icon: "⚠️",
-    iconBg: "rgba(234,179,8,0.15)",
-    free: true,
-    tags: ["production", "safety", "confirmation", "destructive"],
-    githubPath: "skills/careful",
-  },
-  {
     slug: "python-development",
     name: "python-development",
     category: "Dev & Quality",
@@ -92,19 +67,6 @@ export const SKILLS: Skill[] = [
     free: true,
     tags: ["python", "django", "fastapi", "async", "testing"],
     githubPath: "skills/python-development",
-  },
-  {
-    slug: "computer-use",
-    name: "computer-use",
-    category: "Dev & Quality",
-    description: "Browser and GUI automation via Claude Computer Use. For when APIs don't exist.",
-    longDescription: "ブラウザ・GUIの自動化判断と実行ガイド。MCPやAPIで解決できないデスクトップアプリ・ログイン必須サイトをClaude Computer Use（tmux経由）で操作。ブラウザクリックはMCP推奨、デスクトップはこのスキル。",
-    trigger: '"ブラウザ操作" / "automate this"',
-    icon: "🖥️",
-    iconBg: "rgba(99,102,241,0.15)",
-    free: true,
-    tags: ["automation", "browser", "gui", "computer-use"],
-    githubPath: "skills/computer-use",
   },
   {
     slug: "plan-ceo-review",
@@ -120,19 +82,6 @@ export const SKILLS: Skill[] = [
     githubPath: "skills/plan-ceo-review",
   },
   {
-    slug: "plan-eng-review",
-    name: "plan-eng-review",
-    category: "Strategy",
-    description: "Engineering design review. Architecture, scalability, security trade-offs.",
-    longDescription: "エンジニアリング視点での設計レビュー。アーキテクチャ・スケーラビリティ・セキュリティ・技術的負債のトレードオフを分析。実装前の設計検証に使う。",
-    trigger: '"設計レビュー" / "review this design"',
-    icon: "⚙️",
-    iconBg: "rgba(59,130,246,0.15)",
-    free: true,
-    tags: ["engineering", "architecture", "design", "review"],
-    githubPath: "skills/plan-eng-review",
-  },
-  {
     slug: "office-hours",
     name: "office-hours",
     category: "Strategy",
@@ -144,19 +93,6 @@ export const SKILLS: Skill[] = [
     free: true,
     tags: ["ideation", "brainstorm", "validation", "decision"],
     githubPath: "skills/office-hours",
-  },
-  {
-    slug: "retro",
-    name: "retro",
-    category: "Strategy",
-    description: "Weekly retrospective. What worked, what didn't, what to change next week.",
-    longDescription: "週次振り返り・レトロスペクティブ。KPT形式でうまくいったこと・課題・改善案を整理。tasks.mdのWIP確認・進捗レポートも同時生成。",
-    trigger: '"振り返り" / "weekly retro"',
-    icon: "🔄",
-    iconBg: "rgba(168,85,247,0.15)",
-    free: true,
-    tags: ["retrospective", "weekly", "kpt", "improvement"],
-    githubPath: "skills/retro",
   },
   {
     slug: "agent-memory",
@@ -209,19 +145,6 @@ export const SKILLS: Skill[] = [
     free: true,
     tags: ["creation", "design", "skill-dev", "agents"],
     githubPath: "skills/skill-creator",
-  },
-  {
-    slug: "cso",
-    name: "cso",
-    category: "Security",
-    description: "Security review using OWASP Top 10 + STRIDE threat modeling.",
-    longDescription: "OWASP Top 10 + STRIDE脅威モデルで設計・コードをレビュー。認証変更・APIエンドポイント追加・個人情報処理変更時に自動発動。セキュリティアラートHIGH/MEDIUMを分類して報告。",
-    trigger: '"セキュリティ確認" / "check for vulnerabilities"',
-    icon: "🛡️",
-    iconBg: "rgba(239,68,68,0.15)",
-    free: true,
-    tags: ["owasp", "stride", "security", "threat-modeling"],
-    githubPath: "skills/cso",
   },
 ];
 
